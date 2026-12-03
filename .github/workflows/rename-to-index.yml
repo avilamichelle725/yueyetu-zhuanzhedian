@@ -1,0 +1,23 @@
+name: Rename to index
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace index.html
+        run: |
+          git config user.name "avilamichelle725"
+          git config user.email "avilamichelle725@users.noreply.github.com"
+          git rm index.html
+          git mv ni-de-xia-yi-ge-ren-sheng-zhuan-zhe-dian-zai-na-ge-jie-duan.html index.html
+          rm -f .github/workflows/rename-to-index.yml
+          git add -A
+          git commit -m "Replace index.html with updated page"
+          git push
